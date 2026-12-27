@@ -5,10 +5,12 @@ import { AIR, gfx, lite, touch } from './vgfx.js';
 import { city } from './xcity.js';
 import { EYE, ownBike } from './xbike.js';
 import { bn, clock, hud } from './xhud.js';
+import { fetchAll } from './vmat.js';
 import { rideSound } from './bsound.js';
 import { DS, RAMPS, clamp, makePath, mix, soft } from './xpath.js';
 const { PI, sin, cos, abs, min, max, floor, exp, sign, random, round, atan2, sqrt } = Math, DEV = import.meta.env.DEV, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const GRIP = { w: 9.4, c: 10.4, p: 9.0, s: 7.8, a: 10.8, k: 8.6 }, ROUGH = { w: .16, c: .10, p: .34, s: 1, a: .08, k: .6 }; export const PAR = [63, 72, 88];
+export const warm = fetchAll;
 export const KEYS = [['A D', 'ঘোরানো'], ['W', 'প্যাডেল'], ['S', 'ব্রেক'], ['Shift', 'সামনের ব্রেক (দুই ব্রেকে)'], ['Space', 'ছোট লাফ'], ['C', 'ক্যামেরা স্থির'], ['R', 'শুরু থেকে'], ['P', 'বিরতি']];
 
 // scraps of coloured paper
