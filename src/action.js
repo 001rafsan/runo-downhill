@@ -1,0 +1,23 @@
+// Opens a run. The place is built behind the menu while the player still looks at it; one click, and the runner stands on
+// the way with the great stone behind. A film of the place stands in until it is ready.
+import { WORLDS } from './meta.js';
+const KEY = { 5: 'sera', 6: 'japan', 7: 'jungle' }, menu = import.meta.glob('./menu/*', { query: '?url', import: 'default', eager: true }), pic = f => menu['./menu/' + f];
+export const modes = WORLDS.map(w => w.n);
+export const show = { home: 'ডাউনহিল', label: 'পথ:', level: 'ব্রেক', list: Object.fromEntries(WORLDS.map(({ n, ride: name }) => [n, { name, img: pic(KEY[n] + '.webp'), film: pic(KEY[n] + '.mp4') }])), cars: [] };
+let code = null; const load = () => code ??= import('./bgame.js').catch(e => { code = null; throw e; });
+export const early = () => { load().catch(() => {}); };
+const small = matchMedia('(hover: none), (pointer: coarse)').matches && (navigator.deviceMemory || 4) < 6 || navigator.deviceMemory < 4;
+let slot = null, inside = false, window_ = null; const wake = () => { if (inside || !window_?.on || document.body.classList.contains('login-on')) return; if (slot?.game?.attract?.(true)) window_.awake(true); }, rest = () => { if (!inside) slot?.game?.attract?.(false); };
+function drop() { const s = slot; slot = null; if (s) { s.live = false; s.game?.stop(); s.game = null; } }
+function build(o) {
+  if (o.show && !window_) { window_ = o.show; window_.hook = v => v ? wake() : rest(); } const k = String(o.mode); if (slot?.k === k) return slot; drop(); const s = slot = { k, live: true, hurry: false, v: 0, on: null, game: null };
+  s.job = load().then(g => s.live ? g.game(o, { key: KEY[o.mode] || 'sera', park: true, alive: () => s.live, hurry: () => s.hurry, progress: v => { s.v = v; s.on?.(v); } }) : null).then(g => { if (!s.live) { g?.stop(); return null; } s.game = g; setTimeout(wake, 30); return g; }); s.job.catch(() => { if (slot === s) slot = null; }); return s;
+}
+if (import.meta.env.DEV) globalThis.slot_ = () => slot;
+export const preload = (m, o) => { if (inside) return; if (small || !o) load().catch(() => {}); else if (build(o).game) wake(); };
+export function open(o) { const s = build(o); inside = s.hurry = true; if (s.game) { s.in = true; s.game.enter(o); } }
+export function start(o) {
+  let live = true; const s = build(o), S = o.show; inside = s.hurry = true; const go = g => { if (!live || !g) return; if (!s.in) { s.in = true; g.enter(o); } g.begin(); S?.leave(); };
+  if (s.game) go(s.game); else { s.on = v => { if (live) S?.wait(v); }; S?.wait(Math.max(.02, s.v)); s.job.then(go).catch(e => { console.error(e); if (live) { o.note?.('পথটা খোলা গেল না। পাতাটা আবার খুলে দেখো।'); setTimeout(() => { if (live) o.back(); }, 1800); } }); }
+  return { stop() { live = inside = false; s.on = null; s.in = false; s.hurry = false; if (s.game && !small && !s.game.stale()) s.game.leave(); else { drop(); if (!small) setTimeout(() => { if (!inside && !slot) build(o); }, 900); } } };
+}
