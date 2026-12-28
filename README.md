@@ -1,34 +1,30 @@
-# RUNO Downhill (ডাউনহিল)
+# RUNO · গলি ডাউনহিল (Goli Downhill)
 
-A bicycle ride seen with the rider's own eyes: down steep lanes, steps and ramps, against the clock. It opens straight from
-the menu. There is also a small board game on the RUNO table for online rooms.
+Urban downhill through the rider's own eyes. A start house at the top of a seaside town, plywood ramps between plaster
+walls, brick alleys, a leap over a whole street full of people, steps, and the finish by the sea. In the browser, on phones
+(landscape) and computers.
 
-**The three hills**
-
-- **Old Town Descent**: 730 m from a wooden start ramp through walled lanes, house rows, steps and a street full of people to
-  the finish arch above the sea. You ride alone against the clock: wide lens, both gloved hands on the bar, three ramps.
-- **Lantern Hill** (with three other riders): wooden houses, a stair under red gates, cherry trees, a village full of lanterns by night.
-- **Monsoon Trail** (with three other riders): red mud, rain, steps cut in the earth and an iron bridge over the river.
+Play: https://001rafsan.github.io/runo-downhill/
 
 **How it plays**
 
-- The hill gives the speed. Left and right steer, up pedals, down brakes, Space hops, H rings the bell, P or Esc pauses. A gamepad works too.
-  On a phone the stick steers, the pedals turn by themselves and there are buttons for the brakes and the hop.
-- One brake (easy): both wheels, never locked. Two brakes: down is the rear one, Shift the front one. Hold the rear too long and it
-  slides; pull the front too hard and you go over the bars.
-- In the old town R starts again at once and C holds the camera steady; the five best times stay on your device.
-- On the two hills the broken ramps need about 36 km/h. Baskets, boxes and pots break and slow you; carts, barrels, rocks and logs throw you off.
-- Gold, silver and bronze go by time. Your best time and its three splits are kept on your device for each hill.
+- One run, about 45 seconds. Three splits on the way, medals for 55, 48 and 43 seconds.
+- Your best run rides along: the gap in time is always on the screen, and its place on the hill as well.
+- One brake for beginners, or two real ones: the front brake is stronger, but it can throw you over the bar.
+- Bunny hop, manual line choice, falls with a run-up to the next ramp. Too slow for the gap means a fall.
+- Bengali and English, a leaderboard whose times the server checks.
+- Keyboard, touch (slide the left thumb to steer), or a gamepad. The picture adjusts itself to slower machines.
 
-The old town is in `src/x*.js`: the route as numbers (`xpath.js`), the city (`xcity.js`, `xpaint.js`), the bicycle and hands
-(`xbike.js`), the riding and camera (`xride.js`); its picture machine is `vgfx.js`. The surfaces, leaves and sky in `src/photo` are
-from Poly Haven (CC0). For the two hills the rules and riders are in `src/bgame.js`, the bicycle, stairs, ramps and things on the way in `src/bset.js`, the sounds in
-`src/bsound.js`, the routes in `src/wroute.js`; the worlds are made in code (`src/w*.js`).
+**How it is made**
 
-**The board game (online rooms)**: 2, 3 or 4 riders on a three-lane track with a monster behind. Each turn: stay or step one lane, then
-move 1, 2 or 3 rows. Logs, vines and streams need a die roll, rocks block, fruit saves you from one stumble. First home wins.
+- `src/dh/`: `way.js` (the course as numbers), `ride.js` (riding, flight and falls; no graphics, tested in Node), `world.js`
+  (the town, sky and sea), `people.js` (the crowd), `bike.js` (bicycle, arms and hands), `eyes.js` (the very wide lens under
+  the helmet's peak), `shade.js` (the rider's shadow), `post.js` (motion blur, exposure, film), `fx.js`, `audio.js` (every
+  sound is made in the browser), `ui.js`, `input.js`, `main.js`.
+- `art/shore/`: the Blender and Python scripts that lay the course, build the town and the bicycle and work out the light.
+- `server/`: rooms for the older game and the checked leaderboard, one Cloudflare Worker with a Durable Object.
 
-Play: https://001rafsan.github.io/runo-downhill/
+**The older game** (three hills and the board game with online rooms) is still here: open `classic.html` or choose it in the menu.
 
 ```
 npm install
@@ -37,4 +33,4 @@ npm test
 npm run deploy
 ```
 
-The title font is Knewave (SIL Open Font License, `public/fonts/title-LICENSE.txt`).
+People: Microsoft Rocketbox Avatars (MIT). Surfaces, plants, sky: Poly Haven (CC0). Fonts: SIL OFL. Full texts: `public/licences.txt`.

@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "RUNO Downhill",
-  "short_name": "RUNO Downhill",
-  "description": "থ্রিডি ডাউনহিল: বটের সঙ্গে বা বন্ধুদের সঙ্গে অনলাইনে, ভয়েস চ্যাটসহ",
+  "name": "RUNO গলি ডাউনহিল",
+  "short_name": "গলি ডাউনহিল",
+  "description": "শহরের ঢাল বেয়ে সাইকেলে নামা: থ্রিডি আরবান ডাউনহিল, মোবাইল ও কম্পিউটারে",
   "lang": "bn",
   "dir": "ltr",
   "start_url": "./",
@@ -12,9 +12,9 @@
     "fullscreen",
     "standalone"
   ],
-  "orientation": "any",
-  "background_color": "#000000",
-  "theme_color": "#0a0506",
+  "orientation": "landscape",
+  "background_color": "#0b121b",
+  "theme_color": "#0b121b",
   "categories": [
     "games",
     "entertainment"
@@ -41,8 +41,18 @@
   ],
   "shortcuts": [
     {
-      "name": "এখনই খেলো",
-      "url": "play",
+      "name": "নেমে পড়ো",
+      "url": "./?go",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "পুরোনো পাহাড়",
+      "url": "classic.html",
       "icons": [
         {
           "src": "icon-192.png",
@@ -52,7 +62,7 @@
     },
     {
       "name": "রুম তৈরি",
-      "url": "room",
+      "url": "classic.html#/room",
       "icons": [
         {
           "src": "icon-192.png",
@@ -62,7 +72,7 @@
     },
     {
       "name": "জয়েন রুম",
-      "url": "join",
+      "url": "classic.html#/join",
       "icons": [
         {
           "src": "icon-192.png",

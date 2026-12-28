@@ -2,6 +2,7 @@
 // so the same code runs on a PC in the house (server/node.js) and on Cloudflare (server/worker.js).
 import * as E from '../src/engine.js';
 const { think, applyMove, viewFor, sanitize, waitFor, create, GAME, VARIANTS } = E, publicMove = E.publicMove || ((g, a) => a);
+import { honest } from '../src/dh/rules.js';
 import { verifyFirebaseToken } from './firebase-verify.js';
 import { memoryPlayers } from './players-sql.js';
 
@@ -169,6 +170,16 @@ export class Hub {
     // a win against bots is reported by the phone, so it pays at most once every 90 s and 30 times a day
     if (m.won) { const now = Date.now(), l = (this.solo.get(s.uid) || []).filter(t => now - t < 86_400_000); if (l.length >= 30 || now - (l.at(-1) || 0) < 90_000) m = { won: false }; else { l.push(now); this.solo.set(s.uid, l); } }
     s.solo++; if (m.won) { s.solo_wins++; s.coins += this.cfg.soloWin; s.won += this.cfg.soloWin; } await this.save(s);
+  }
+  // ---- the downhill: best times, checked against what a rider can do and against the clock on this side
+  async dhList() { return this.dhBest ??= (await this.db.getKv('dh-top').catch(() => null)) || []; }
+  on_dhGo(c) { if (this.limited(c, 'dhgo', 30, c.who.uid)) return; c.who.dhAt = Date.now(); }
+  async on_dhTop(c) { if (this.limited(c, 'dhtop', 40, c.who.uid)) return; const l = await this.dhList(), i = l.findIndex(x => x.uid === c.who.uid); c.send({ t: 'dhTop', list: l.slice(0, 50).map(x => ({ name: x.name, time: x.time, top: x.top, brakes: x.brakes, me: x.uid === c.who.uid })), rank: i < 0 ? 0 : i + 1 }); }
+  async on_dhEnd(c, m) {
+    const w = c.who, at = w.dhAt; w.dhAt = 0; if (!at || this.limited(c, 'dhend', 12, w.uid)) return; const r = { time: m.time, brakes: m.brakes, top: m.top, falls: m.falls, splits: m.splits };
+    if (!honest(r) || r.time > (Date.now() - at) / 1000 * 1.03 + .5) return; const l = await this.dhList(), old = l.find(x => x.uid === w.uid);
+    if (!old || r.time < old.time) { if (old) l.splice(l.indexOf(old), 1); const i = l.findIndex(x => x.time > r.time), row = { uid: w.uid, name: w.name, time: r.time, top: r.top, brakes: r.brakes, falls: r.falls, at: Date.now() }; i < 0 ? l.push(row) : l.splice(i, 0, row); l.length = Math.min(500, l.length); await this.db.setKv('dh-top', l); }
+    const i = l.findIndex(x => x.uid === w.uid); c.send({ t: 'dhRank', rank: i < 0 ? 0 : i + 1 });
   }
   gone(c) {
     this.conns.delete(c); const w = c.who; if (!w || w.conn !== c) return; this.on_cancel(c); w.conn = null;

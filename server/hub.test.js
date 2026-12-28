@@ -21,6 +21,10 @@ const fbClient = client('home');
 await fbClient.say({ t: 'firebase', idToken: 'valid-fb-tok', name: 'Rafsan', char: 'dragon' });
 A.equal(fbClient.last('me').uid, 'f_fb123'); A.equal(fbClient.last('me').user, 'rafsan'); A.equal(fbClient.last('me').char, 'dragon');
 fbClient.close();
+// the downhill's best times: only runs that were really started, really lasted that long and are humanly possible
+{ const p = client('dh'), r = { time: 46.5, brakes: 'one', top: 16.2, falls: 0, splits: [14.1, 24.6, 34.9] }, who = () => [...hub.people.values()].find(x => x.name === 'পবন'); await p.say({ t: 'guest', name: 'পবন', char: 'cat' }); await p.say({ t: 'dhEnd', ...r }); A(!p.last('dhRank')); await p.say({ t: 'dhGo' }); await p.say({ t: 'dhEnd', ...r }); A(!p.last('dhRank'), 'too soon');
+  for (const bad of [{ ...r, time: 21 }, { ...r, top: 60 }, { ...r, splits: [3, 4, 5] }, { ...r, splits: null }, { ...r, brakes: 'x' }, { ...r, falls: -1 }, { ...r, time: 'x' }]) { await p.say({ t: 'dhGo' }); who().dhAt -= 90_000; await p.say({ t: 'dhEnd', ...bad }); A(!p.last('dhRank'), 'impossible ' + JSON.stringify(bad)); }
+  await p.say({ t: 'dhGo' }); who().dhAt -= 60_000; await p.say({ t: 'dhEnd', ...r }); A.equal(p.last('dhRank').rank, 1); await p.say({ t: 'dhGo' }); who().dhAt -= 60_000; await p.say({ t: 'dhEnd', ...r, time: 50 }); await p.say({ t: 'dhTop' }); A.equal(p.last('dhTop').list[0].time, 46.5, 'the better time stays'); A.equal(p.last('dhTop').list[0].me, true); A(!('uid' in p.last('dhTop').list[0])); p.close(); }
 const a = client('home'), b = client('home'), x = client('away');
 
 await a.say({ t: 'signup', user: 'Rafi_1', pass: 'secret1', name: '<b>রাফি</b>', char: 'cat' });
